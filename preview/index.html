@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Custom renderer form bridge fixture</title>
+    <script src="https://cdn.commentary.dev/review-sdk/latest/commentary-review-sdk.js"></script>
+  </head>
+  <body>
+    <main data-commentary-id="FormsBridge.fixture">
+      <h1>Custom renderer form bridge fixture</h1>
+      <form data-custom-renderer-form="true">
+        <label>
+          Name
+          <input name="name" autocomplete="name">
+        </label>
+        <label>
+          Email
+          <input name="email" type="email" autocomplete="email">
+        </label>
+        <label>
+          Plan
+          <select name="plan">
+            <option value="free">Free</option>
+            <option value="pro">Pro</option>
+          </select>
+        </label>
+        <button type="submit">Submit bridge form</button>
+      </form>
+      <script>
+        const form = document.querySelector("[data-custom-renderer-form]");
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const data = new FormData(form);
+          await window.CommentaryReview?.submitForm?.({
+            formId: "custom-renderer-security-review",
+            values: {
+              name: data.get("name"),
+              email: data.get("email"),
+              plan: data.get("plan")
+            },
+            renderer: {
+              name: "forms-fixture-custom-renderer",
+              route: location.pathname
+            }
+          });
+        });
+      </script>
+    </main>
+  </body>
+</html>

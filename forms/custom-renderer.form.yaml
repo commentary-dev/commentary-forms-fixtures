@@ -1,0 +1,49 @@
+commentaryForm: 1
+id: custom-renderer-security-review
+title: Custom renderer security review
+description: Structured contract for a customer-owned renderer submitted through the Live Preview bridge.
+schema:
+  type: object
+  additionalProperties: false
+  required:
+    - name
+    - email
+    - plan
+  properties:
+    name:
+      type: string
+      title: Name
+      minLength: 2
+      fieldKind: text
+    email:
+      type: string
+      title: Email
+      format: email
+      fieldKind: email
+    plan:
+      type: string
+      title: Plan
+      enum:
+        - free
+        - pro
+      fieldKind: dropdown
+ui:
+  fields:
+    name:
+      field: name
+      label: Name
+    email:
+      field: email
+      label: Email
+      kind: email
+    plan:
+      field: plan
+      label: Plan
+      kind: dropdown
+submit:
+  destinations:
+    - kind: commentary
+      enabled: true
+source:
+  kind: embedded
+  ref: custom-renderer-bridge
