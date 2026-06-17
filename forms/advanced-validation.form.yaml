@@ -1,0 +1,109 @@
+commentaryForm: 1
+id: advanced-validation
+title: Advanced validation review
+description: Exercises validation diagnostics, conditional required fields, arrays, objects, and safe declarative logic.
+schema:
+  type: object
+  additionalProperties: false
+  required:
+    - reviewerName
+    - riskScore
+    - controlAreas
+  properties:
+    reviewerName:
+      type: string
+      title: Reviewer name
+      minLength: 2
+      maxLength: 60
+      fieldKind: text
+    riskScore:
+      type: integer
+      title: Risk score
+      minimum: 1
+      maximum: 5
+      fieldKind: rating
+    controlAreas:
+      type: array
+      title: Control areas
+      minItems: 1
+      maxItems: 3
+      items:
+        type: string
+        enum:
+          - auth
+          - privacy
+          - data-retention
+          - operations
+      fieldKind: multi_select
+    launchWindow:
+      type: string
+      title: Launch window
+      format: date
+      fieldKind: date
+    escalation:
+      type: object
+      additionalProperties: false
+      properties:
+        owner:
+          type: string
+        dueDate:
+          type: string
+          format: date
+    mitigationPlan:
+      type: string
+      title: Mitigation plan
+      minLength: 10
+      maxLength: 800
+      fieldKind: textarea
+ui:
+  mode: one-question-at-a-time
+  sections:
+    - kind: section
+      id: overview
+      title: Overview
+      fields:
+        - reviewerName
+        - riskScore
+        - controlAreas
+    - kind: section
+      id: mitigation
+      title: Mitigation
+      fields:
+        - launchWindow
+        - escalation
+        - mitigationPlan
+  fields:
+    reviewerName:
+      field: reviewerName
+      label: Reviewer name
+    riskScore:
+      field: riskScore
+      label: Risk score
+      kind: rating
+    controlAreas:
+      field: controlAreas
+      label: Control areas
+      kind: multi_select
+    launchWindow:
+      field: launchWindow
+      label: Launch window
+      kind: date
+    mitigationPlan:
+      field: mitigationPlan
+      label: Mitigation plan
+      kind: textarea
+      visibleWhen:
+        gte:
+          - var: riskScore
+          - 4
+logic:
+  required:
+    - field: mitigationPlan
+      when:
+        gte:
+          - var: riskScore
+          - 4
+submit:
+  destinations:
+    - kind: commentary
+      enabled: true

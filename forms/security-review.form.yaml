@@ -1,0 +1,79 @@
+commentaryForm: 1
+id: security-review
+title: Security review
+description: Collects security readiness answers for a release review.
+schema:
+  type: object
+  additionalProperties: false
+  required:
+    - projectName
+    - ownerEmail
+    - dataClassification
+  properties:
+    projectName:
+      type: string
+      title: Project name
+      minLength: 2
+      maxLength: 80
+      fieldKind: text
+    ownerEmail:
+      type: string
+      title: Owner email
+      format: email
+      fieldKind: email
+    dataClassification:
+      type: string
+      title: Data classification
+      enum:
+        - public
+        - internal
+        - confidential
+      fieldKind: dropdown
+    handlesPii:
+      type: boolean
+      title: Handles PII
+      fieldKind: boolean
+    piiDetails:
+      type: string
+      title: PII details
+      maxLength: 400
+      fieldKind: textarea
+ui:
+  fields:
+    projectName:
+      field: projectName
+      label: Project name
+    ownerEmail:
+      field: ownerEmail
+      label: Owner email
+      kind: email
+    dataClassification:
+      field: dataClassification
+      label: Data classification
+      kind: dropdown
+    handlesPii:
+      field: handlesPii
+      label: Handles PII
+      kind: boolean
+    piiDetails:
+      field: piiDetails
+      label: PII details
+      kind: textarea
+      visibleWhen:
+        equals:
+          - var: handlesPii
+          - true
+logic:
+  required:
+    - field: piiDetails
+      when:
+        equals:
+          - var: handlesPii
+          - true
+submit:
+  destinations:
+    - kind: commentary
+      enabled: true
+source:
+  kind: github-backed
+  path: forms/security-review.form.yaml
