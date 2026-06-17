@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Security review HTML form fixture</title>
+    <style>
+      body { font-family: system-ui, sans-serif; line-height: 1.5; }
+      .review-panel { border: 1px solid #d0d7de; padding: 16px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Security review HTML form fixture</h1>
+      <p>Bound controls should submit through Commentary validation, not through this static page.</p>
+      <form
+        class="review-panel"
+        data-commentary-form="security-review"
+        data-commentary-form-src="../forms/security-review.form.yaml"
+        action="javascript:alert('blocked')"
+      >
+        <label for="projectName">Project name</label>
+        <input id="projectName" name="projectName" data-commentary-field="projectName" autocomplete="off">
+
+        <label for="ownerEmail">Owner email</label>
+        <input id="ownerEmail" name="ownerEmail" type="email" data-commentary-field="ownerEmail">
+
+        <label for="dataClassification">Data classification</label>
+        <select id="dataClassification" name="dataClassification" data-commentary-field="dataClassification">
+          <option value="">Choose classification</option>
+          <option value="public">Public</option>
+          <option value="internal">Internal</option>
+          <option value="confidential">Confidential</option>
+        </select>
+
+        <label>
+          <input name="handlesPii" type="checkbox" data-commentary-field="handlesPii">
+          Handles PII
+        </label>
+
+        <label for="piiDetails">PII details</label>
+        <textarea
+          id="piiDetails"
+          name="piiDetails"
+          data-commentary-field="piiDetails"
+          data-commentary-visible-when='{"equals":[{"var":"handlesPii"},true]}'
+        ></textarea>
+
+        <button type="submit" onclick="window.__unsafeSubmit = true">Submit security review</button>
+      </form>
+      <script>window.__unsafeScriptRan = true;</script>
+    </main>
+  </body>
+</html>
