@@ -1,0 +1,12 @@
+commentaryForm: 1
+id: invalid security review
+title: Invalid security review
+schema:
+  type: record
+  required:
+    - projectName
+  properties: []
+submit:
+  destinations:
+    - commentary
+    - kind: webhook
